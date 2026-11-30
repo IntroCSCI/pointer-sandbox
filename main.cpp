@@ -28,10 +28,16 @@ int main() {
 
   if (item != nullptr) {
     item->quantity += 10;
-    std::cout << item->name << " restocked: " << item->quantity << " in stock\n";
+    cout << item->name << " restocked: " << item->quantity << " in stock\n";
   }
   else {
-    std::cout << "Item not found in inventory\n";
+    cout << "Item not found in inventory. Adding new item.\n";
+    inventory.push_back({name, 10});
+  }
+
+  cout << "Current inventory:\n";
+  for (const Item& thing : inventory) {
+    cout << thing.name << ": " << thing.quantity << " in stock\n";
   }
   return 0;
 }
